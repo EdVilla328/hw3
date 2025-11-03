@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <%- include("partials/head.ejs") %>
+</head>
+
+<body>
+   <%- include("partials/nav.ejs") %>
+
+   <h2>Disney Characters</h2>
+
+   <p>Search for characters from Disney movies and shows.</p>
+
+   <form action="/search" method="post">
+      <label for="searchQuery">Enter a character name:</label>
+      <input id="searchQuery" name="q" required>
+      <button type="submit">Search</button>
+   </form>
+   <hr>
+
+   <footer>
+      <%- include("partials/footer.ejs") %>
+   </footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include("partials/head.ejs") %>
+</head>
+<body>
+
+  <%- include("partials/nav.ejs") %>
+
+  <h1><%= character.name %></h1>
+
+  <img src="<%= character.imageUrl %>" alt="<%= character.name %>" width="240">
+
+  <h3>Films</h3>
+  <p><%= (character.films || []).join(', ') || '—' %></p>
+
+  <h3>TV Shows</h3>
+  <p><%= (character.tvShows || []).join(', ') || '—' %></p>
+
+  <hr>
+  <footer>
+    <%- include("partials/footer.ejs") %>
+  </footer>
+
+</body>
+</html>

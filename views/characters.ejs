@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include("partials/head.ejs") %>
+</head>
+<body>
+
+  <%- include("partials/nav.ejs") %>
+
+  <h1>Characters</h1>
+
+  <ul>
+    <% characters.forEach(function (character) { %>
+      <li>
+        <a href="/character/<%= character._id %>">
+          <img src="<%= character.imageUrl %>" alt="<%= character.name %>" width="160">
+          <h3><%= character.name %></h3>
+        </a>
+      </li>
+    <% }); %>
+  </ul>
+
+  <div>
+    <% if (info.previousPage) { %>
+      <a href="/characters?page=<%= page - 1 %>">← Prev</a>
+    <% } %>
+    <% if (info.nextPage) { %>
+      <a href="/characters?page=<%= page + 1 %>">Next →</a>
+    <% } %>
+  </div>
+
+
+<hr>
+  <footer>
+    <%- include("partials/footer.ejs") %>
+  </footer>
+
+</body>
+</html>

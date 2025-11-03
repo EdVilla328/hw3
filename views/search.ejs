@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include("partials/head.ejs") %>
+</head>
+<body>
+
+  <%- include("partials/nav.ejs") %>
+
+  <h1>Search Results</h1>
+
+  <% if (!rankedResults.length) { %>
+    <p>No matches. Try a different name.</p>
+  <% } %>
+
+  <ul>
+    <% rankedResults.forEach(result => { let character = result.character; %>
+      <li>
+        <a href="/character/<%= character._id %>">
+          <img src="<%= character.imageUrl %>" alt="<%= character.name %>" width="160">
+          <div>
+            <h3><%- result.highlightedName %></h3>
+            <p><%= (character.films || []).slice(0, 3).join(' • ') %></p>
+          </div>
+        </a>
+      </li>
+    <% }) %>
+  </ul>
+
+  <hr>
+  <footer>
+    <%- include("partials/footer.ejs") %>
+  </footer>
+
+</body>
+</html>
